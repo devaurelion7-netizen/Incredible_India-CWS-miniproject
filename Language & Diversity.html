@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Languages - Incredible India</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Chart.js Library for the Graph -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        /* Background */
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #fffbf0;
+            background-image: url("https://i.pinimg.com/736x/09/f0/37/09f0372a3a14e45d65cf9e73433708ce.jpg");
+            background-attachment: fixed;
+            background-size: cover;
+        }
+        
+        /* Saffron Theme Colors */
+        .bg-saffron { background-color: #FF9933; color: white; }
+        .text-saffron { color: #FF9933; }
+        
+        /* Content Box Styling */
+        .content-box {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            padding: 30px;
+            margin-top: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-sm navbar-dark bg-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="Incredible India.html">
+                <span class="text-saffron">🕉️ Incredible</span> <span class="text-white">India</span>
+            </a>
+            <div class="ms-auto">
+                <a href="Incredible_India.html" class="btn btn-outline-light btn-sm">← Back to Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <div class="content-box">
+            <div class="text-center mb-5">
+                <h1 class="display-4 fw-bold text-saffron">Languages & Diversity</h1>
+                <p class="lead">Exploring the linguistic tapestry of India.</p>
+                <hr>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <h3 class="mb-4">Top 10 Spoken Languages (in Crores)</h3>
+                    <p>The data below represents the approximate number of speakers for major Indian languages, highlighting the incredible linguistic diversity of the nation.</p>
+                    
+                    <!-- Canvas for the Chart -->
+                    <div style="height: 500px; width: 100%;">
+                        <canvas id="languageChart"></canvas>
+                    </div>
+                    
+                    <p class="text-muted small mt-3 text-center">Data Source: language_data.csv</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white text-center p-3 mt-5">
+        <p>&copy; 2025 Incredible India Languages</p>
+    </footer>
+
+    <!-- Script to create the Chart -->
+    <script>
+        // Data for the chart
+        const languageLabels = ['Hindi', 'Bengali', 'Marathi', 'Telugu', 'Tamil', 'Gujarati', 'Kannada', 'Odia', 'Malayalam'];
+        const languageData = [52.83, 9.72, 8.30, 8.11, 6.90, 5.10, 4.37, 3.10, 3.88];
+
+        const ctx = document.getElementById('languageChart').getContext('2d');
+        const myChart = new Chart(ctx, {
+            type: 'bar', 
+            data: {
+                labels: languageLabels,
+                datasets: [{
+                    label: 'Number of Speakers (in Crores)',
+                    data: languageData,
+                    backgroundColor: [
+                        'rgba(255, 153, 51, 0.7)',  
+                        'rgba(54, 162, 235, 0.7)',  
+                        'rgba(255, 206, 86, 0.7)',  
+                        'rgba(75, 192, 192, 0.7)',  
+                        'rgba(153, 102, 255, 0.7)', 
+                        'rgba(255, 159, 64, 0.7)',  
+                        'rgba(199, 199, 199, 0.7)', 
+                        'rgba(83, 102, 255, 0.7)',
+                        'rgba(40, 159, 64, 0.7)',
+                        'rgba(210, 99, 132, 0.7)'
+                    ],
+                    borderColor: [
+                        'rgba(255, 153, 51, 1)',
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(255, 206, 86, 1)',
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(153, 102, 255, 1)',
+                        'rgba(255, 159, 64, 1)',
+                        'rgba(199, 199, 199, 1)',
+                        'rgba(83, 102, 255, 1)',
+                        'rgba(40, 159, 64, 1)',
+                        'rgba(210, 99, 132, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Speakers (in Crores)'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+    
+    
+</body>
+</html>
